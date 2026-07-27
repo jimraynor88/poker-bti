@@ -26,7 +26,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
-    "gh-pages": "^6.2.0"
+    "gh-pages": "^6.2.0",
+    "wrangler": "^4.114.0"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -36,9 +37,10 @@
     "test:ci": "CI=true react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
+    "deploy": "npm run build && wrangler deploy",
     "e2e": "playwright test",
-    "e2e:install": "playwright install --with-deps chromium"
+    "e2e:install": "playwright install --with-deps chromium",
+    "preview": "npm run build && wrangler dev"
   },
   "eslintConfig": {
     "extends": [
